@@ -3,11 +3,17 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import './styles/global.css';
 import App from './App.jsx';
+import { CarritoProvider } from './context/CarritoContext';
+import { SesionProvider } from './context/SesionContext';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <SesionProvider>
+        <CarritoProvider>
+          <App />
+        </CarritoProvider>
+      </SesionProvider>
     </BrowserRouter>
   </StrictMode>
 );
