@@ -129,3 +129,84 @@ a {
   text-align: center;
   border-top: 2px solid #ddd6f5;
 }
+
+/* Sesión y menú */
+.usuario {
+  margin-left: 20px;
+  color: #666;
+}
+
+.menu .btn-chico {
+  margin-left: 10px;
+}
+
+.btn-chico {
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+.btn-peligro {
+  background: #d93f5b;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.card-cuerpo .btn {
+  margin-top: 10px;
+}
+
+.error {
+  color: #d93f5b;
+}
+
+/* Detalle de producto */
+.detalle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.detalle .img,
+.detalle .img-vacia {
+  height: 300px;
+  border-radius: 12px;
+}
+
+/* Tablas del panel y carrito */
+.tabla {
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+  background: white;
+}
+
+.tabla th,
+.tabla td {
+  padding: 10px;
+  border-bottom: 2px solid #ddd6f5;
+  text-align: left;
+}
+
+.tabla .input {
+  max-width: 160px;
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .detalle {
+    grid-template-columns: 1fr;
+  }
+
+  .tabla {
+    display: block;
+    overflow-x: auto;
+  }
+}
