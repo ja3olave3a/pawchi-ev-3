@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useSesion } from '../../context/SesionContext';
+import { paginaInicio } from '../../utils/roles';
 import Button from '../atoms/Button';
 import Text from '../atoms/Text';
 import FormField from '../molecules/FormField';
@@ -7,8 +10,11 @@ function LoginForm() {
   const [correo, setCorreo] = useState('');
   const [clave, setClave] = useState('');
   const [mensaje, setMensaje] = useState('');
+  const [cargando, setCargando] = useState(false);
+  const { iniciarSesion } = useSesion();
+  const navigate = useNavigate();
 
-  function enviar(evento) {
+  async function enviar(evento) {
     evento.preventDefault();
 
     if (!correo.includes('@')) {
@@ -21,7 +27,15 @@ function LoginForm() {
       return;
     }
 
-    setMensaje('Datos válidos. Falta conectar con el backend.');
+    setCargando(true);
+    setMensaje('');
+    try {
+      const usuario = await iniciarSesion(correo, clave);
+      navigate(paginaInicio(usuario.rol));
+    } catch (error) {
+      setMensaje(error.message);
+    }
+    setCargando(false);
   }
 
   return (
@@ -41,7 +55,9 @@ function LoginForm() {
         onChange={(evento) => setClave(evento.target.value)}
       />
 
-      <Button type="submit">Ingresar</Button>
+      <Button type="submit" disabled={cargando}>
+        {cargando ? 'Ingresando...' : 'Ingresar'}
+      </Button>
       <Text className="mensaje">{mensaje}</Text>
     </form>
   );
