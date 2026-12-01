@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSesion } from '../../context/SesionContext';
 import { paginaInicio } from '../../utils/roles';
+import { correoValido } from '../../utils/validacion';
 import Button from '../atoms/Button';
 import Text from '../atoms/Text';
 import FormField from '../molecules/FormField';
@@ -17,7 +18,7 @@ function LoginForm() {
   async function enviar(evento) {
     evento.preventDefault();
 
-    if (!correo.includes('@')) {
+    if (!correoValido(correo)) {
       setMensaje('Escribe un correo válido.');
       return;
     }
@@ -43,8 +44,10 @@ function LoginForm() {
       <FormField
         id="correo"
         label="Correo"
+        type="email"
         value={correo}
         onChange={(evento) => setCorreo(evento.target.value)}
+        required
       />
 
       <FormField
@@ -53,6 +56,7 @@ function LoginForm() {
         type="password"
         value={clave}
         onChange={(evento) => setClave(evento.target.value)}
+        required
       />
 
       <Button type="submit" disabled={cargando}>

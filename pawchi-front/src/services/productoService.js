@@ -1,7 +1,7 @@
 import { pedir } from './api';
 
-export function obtenerProductos() {
-  return pedir('/productos');
+export function obtenerProductos(opciones = {}) {
+  return pedir('/productos', opciones);
 }
 
 export function obtenerProducto(id) {

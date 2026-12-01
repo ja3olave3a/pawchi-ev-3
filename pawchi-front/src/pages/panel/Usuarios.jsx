@@ -6,8 +6,12 @@ import EstadoCarga from '../../components/molecules/EstadoCarga';
 import Tabla from '../../components/organisms/Tabla';
 import { cambiarRol, eliminarUsuario, obtenerRoles, obtenerUsuarios } from '../../services/usuarioService';
 
-// Gestión de usuarios. Solo ADMIN.
-// En el backend el rol del usuario es un objeto: { id, nombre }
+function obtenerRolId(usuario, roles) {
+  if (usuario.rol && typeof usuario.rol === 'object') return usuario.rol.id;
+  return roles.find((rol) => rol.nombre === usuario.rol)?.id || '';
+}
+
+// Gestión de usuarios. Solo ADMIN. La API entrega rol como nombre y el selector usa su ID.
 function Usuarios() {
   const [usuarios, setUsuarios] = useState([]);
   const [roles, setRoles] = useState([]);
@@ -66,7 +70,7 @@ function Usuarios() {
             <td>
               <Select
                 id={'rol-' + usuario.id}
-                value={usuario.rol ? usuario.rol.id : ''}
+                value={obtenerRolId(usuario, roles)}
                 onChange={(e) => actualizarRol(usuario, e.target.value)}
                 opciones={opcionesRol}
               />

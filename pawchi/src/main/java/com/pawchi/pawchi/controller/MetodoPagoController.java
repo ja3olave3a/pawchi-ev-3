@@ -8,6 +8,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.LinkedHashMap;
 
 @RestController
 @RequestMapping("/api/v1/metodos-pago")
@@ -22,6 +26,15 @@ public class MetodoPagoController {
 
     @GetMapping
     public List<MetodoPago> listar() {
-        return metodoPagoRepository.findAll();
+        return metodoPagoRepository.findAllByOrderByIdAsc().stream()
+                .collect(Collectors.toMap(
+                        metodo -> metodo.getNombre().trim().toLowerCase(Locale.ROOT),
+                        Function.identity(),
+                        (primero, repetido) -> primero,
+                        LinkedHashMap::new
+                ))
+                .values()
+                .stream()
+                .toList();
     }
 }

@@ -4,6 +4,7 @@ import com.pawchi.pawchi.model.*;
 import com.pawchi.pawchi.repository.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -65,15 +66,15 @@ public class VentaController {
     }
 
     @PostMapping
-    public ResponseEntity<?> crear(@RequestBody Map<String, Object> body) {
-        Long usuarioId = extraerId(body, "usuarioId", "usuario_id");
+    public ResponseEntity<?> crear(@RequestBody Map<String, Object> body, Authentication authentication) {
+        Long usuarioId = Long.parseLong(authentication.getName());
         Long metodoPagoId = extraerId(body, "metodoPagoId", "metodo_pago_id");
         Long metodoEnvioId = extraerId(body, "metodoEnvioId", "metodo_envio_id");
         Long estadoId = extraerId(body, "estadoId", "estado_id");
 
-        if (usuarioId == null || metodoPagoId == null || metodoEnvioId == null) {
+        if (metodoPagoId == null || metodoEnvioId == null) {
             return ResponseEntity.badRequest()
-                    .body(Map.of("mensaje", "Faltan usuarioId, metodoPagoId o metodoEnvioId"));
+                    .body(Map.of("mensaje", "Faltan metodoPagoId o metodoEnvioId"));
         }
 
         Usuario usuario = usuarioRepository.findById(usuarioId).orElse(null);
@@ -96,7 +97,7 @@ public class VentaController {
             estado = estadoRepository.findById(estadoId).orElse(null);
         }
         if (estado == null) {
-            estado = estadoRepository.findByNombreIgnoreCase("PENDIENTE")
+            estado = estadoRepository.findFirstByNombreIgnoreCaseOrderByIdAsc("PENDIENTE")
                     .orElseGet(() -> estadoRepository.findById(1L).orElse(null));
         }
         if (estado == null) {

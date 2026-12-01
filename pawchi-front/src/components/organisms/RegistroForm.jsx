@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { registrar } from '../../services/authService';
+import { correoValido } from '../../utils/validacion';
 import Button from '../atoms/Button';
 import Text from '../atoms/Text';
 import FormField from '../molecules/FormField';
@@ -19,7 +20,7 @@ function RegistroForm() {
       return;
     }
 
-    if (!correo.includes('@')) {
+    if (!correoValido(correo)) {
       setMensaje('Escribe un correo válido.');
       return;
     }
@@ -44,9 +45,9 @@ function RegistroForm() {
 
   return (
     <form onSubmit={enviar}>
-      <FormField id="nombre" label="Nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} />
-      <FormField id="correo" label="Correo" value={correo} onChange={(e) => setCorreo(e.target.value)} />
-      <FormField id="clave" label="Clave" type="password" value={clave} onChange={(e) => setClave(e.target.value)} />
+      <FormField id="nombre" label="Nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} required />
+      <FormField id="correo" label="Correo" type="email" value={correo} onChange={(e) => setCorreo(e.target.value)} required />
+      <FormField id="clave" label="Clave" type="password" value={clave} onChange={(e) => setClave(e.target.value)} required />
 
       <Button type="submit" disabled={cargando}>Crear cuenta</Button>
       <Text className="mensaje">{mensaje}</Text>
