@@ -46,6 +46,10 @@ a {
   min-height: 70vh;
 }
 
+.page h1 {
+  text-align: center;
+}
+
 .page {
   max-width: 1000px;
   margin: 0 auto;
@@ -97,7 +101,8 @@ a {
 /* Productos */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 260px));
+  justify-content: center;
   gap: 20px;
 }
 
@@ -271,6 +276,7 @@ a {
 .hero {
   background: linear-gradient(135deg, #ebe6ff, #f9f6ff);
   border-radius: 0 0 30px 30px;
+  text-align: center;
 }
 
 /* Página Nosotros */
@@ -323,4 +329,17 @@ a {
 .pregunta-respuesta {
   margin: 0;
   padding: 0 15px 12px;
+}
+
+.hero {
+  text-align: center;
+}
+
+.grid {
+  justify-content: center;
+}
+
+.page h1,
+.page h2 {
+  text-align: center;
 }
