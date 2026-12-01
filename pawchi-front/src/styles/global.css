@@ -200,6 +200,45 @@ a {
   .navbar {
     flex-direction: column;
     gap: 10px;
+    padding: 12px 15px;
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 15px;
+  }
+
+  .menu a,
+  .usuario,
+  .menu .btn-chico {
+    margin-left: 0;
+  }
+
+  .hero {
+    padding: 30px 15px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .page {
+    padding: 15px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .card-cuerpo {
+    padding: 10px;
+  }
+
+  .input {
+    max-width: 100%;
   }
 
   .detalle {
