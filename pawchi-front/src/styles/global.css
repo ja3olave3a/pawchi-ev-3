@@ -1,6 +1,6 @@
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: 'Poppins', Arial, sans-serif;
   background: #f4f1ff;
   color: #222;
 }
@@ -15,19 +15,30 @@ a {
   justify-content: space-between;
   align-items: center;
   padding: 15px 30px;
-  background: white;
-  border-bottom: 2px solid #ddd6f5;
+  background: linear-gradient(90deg, #5b3fd9, #8f5bf0);
+  box-shadow: 0 2px 8px rgba(91, 63, 217, 0.3);
 }
 
 .marca {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: bold;
   text-decoration: none;
+  color: white;
 }
 
 .menu a {
   margin-left: 20px;
   text-decoration: none;
+  color: white;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.menu .btn {
+  background: white;
+  color: #5b3fd9;
 }
 
 /* Contenido */
@@ -91,6 +102,7 @@ a {
 }
 
 .card {
+  transition: transform 0.2s, box-shadow 0.2s;
   background: white;
   border: 2px solid #ddd6f5;
   border-radius: 12px;
@@ -134,7 +146,7 @@ a {
 /* Sesión y menú */
 .usuario {
   margin-left: 20px;
-  color: #666;
+  color: #e8e0ff;
 }
 
 .menu .btn-chico {
@@ -249,4 +261,66 @@ a {
     display: block;
     overflow-x: auto;
   }
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(91, 63, 217, 0.2);
+}
+
+.hero {
+  background: linear-gradient(135deg, #ebe6ff, #f9f6ff);
+  border-radius: 0 0 30px 30px;
+}
+
+/* Página Nosotros */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.paso {
+  background: white;
+  border: 2px solid #ddd6f5;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.paso-numero {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  border-radius: 50%;
+  background: #5b3fd9;
+  color: white;
+  font-weight: bold;
+}
+
+.pregunta {
+  background: white;
+  border: 2px solid #ddd6f5;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.pregunta-boton {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 15px;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pregunta-respuesta {
+  margin: 0;
+  padding: 0 15px 12px;
 }

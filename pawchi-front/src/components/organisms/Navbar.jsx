@@ -8,6 +8,7 @@ import Link from '../atoms/Link';
 const enlaces = [
   { to: '/', texto: 'Inicio', roles: [INVITADO, CLIENTE, ADMIN] },
   { to: '/catalogo', texto: 'Catálogo', roles: [INVITADO, CLIENTE, ADMIN] },
+  { to: '/nosotros', texto: 'Nosotros', roles: [INVITADO, CLIENTE, ADMIN] },
   { to: '/panel/productos', texto: 'Productos', roles: [ADMIN, VENDEDOR] },
   { to: '/panel/ordenes', texto: 'Órdenes', roles: [ADMIN, VENDEDOR] },
   { to: '/panel/usuarios', texto: 'Usuarios', roles: [ADMIN] },
