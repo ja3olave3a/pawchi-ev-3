@@ -5,6 +5,7 @@ import Catalog from './pages/Catalog';
 import DetalleProducto from './pages/DetalleProducto';
 import Home from './pages/Home';
 import Login from './pages/Login';
+import Nosotros from './pages/Nosotros';
 import Registro from './pages/Registro';
 import SinPermiso from './pages/SinPermiso';
 import FormularioProducto from './pages/panel/FormularioProducto';
@@ -29,6 +30,8 @@ function App() {
         <Route path="/catalogo" element={<RutaProtegida roles={tienda}><Catalog /></RutaProtegida>} />
         <Route path="/producto/:id" element={<RutaProtegida roles={tienda}><DetalleProducto /></RutaProtegida>} />
         <Route path="/carrito" element={<RutaProtegida roles={tienda}><Carrito /></RutaProtegida>} />
+
+        <Route path="/nosotros" element={<Nosotros />} />
 
         {/* Cuenta */}
         <Route path="/login" element={<Login />} />
