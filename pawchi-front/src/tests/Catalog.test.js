@@ -1,12 +1,15 @@
 import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Catalog from '../pages/Catalog';
+import { CarritoProvider } from '../context/CarritoContext';
 import { respuesta } from './ayuda';
 
 function mostrarCatalogo() {
   render(
     <MemoryRouter>
-      <Catalog />
+      <CarritoProvider>
+        <Catalog />
+      </CarritoProvider>
     </MemoryRouter>
   );
 }

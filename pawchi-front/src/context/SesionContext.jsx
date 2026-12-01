@@ -44,7 +44,12 @@ export function SesionProvider({ children }) {
         borrarSesion();
         setSesion(null);
       } else if (tokenVencido(actual.token, 300)) {
-        renovarToken();
+        renovarToken().then((renovado) => {
+          if (!renovado) {
+            borrarSesion();
+            setSesion(null);
+          }
+        });
       }
     }, 60000);
 

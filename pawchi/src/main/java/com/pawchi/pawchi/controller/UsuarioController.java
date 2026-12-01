@@ -1,5 +1,6 @@
 package com.pawchi.pawchi.controller;
 
+import com.pawchi.pawchi.dto.UsuarioResponse;
 import com.pawchi.pawchi.model.Rol;
 import com.pawchi.pawchi.model.Usuario;
 import com.pawchi.pawchi.repository.RolRepository;
@@ -25,8 +26,10 @@ public class UsuarioController {
     }
 
     @GetMapping
-    public List<Usuario> listar() {
-        return usuarioRepository.findAll();
+    public List<UsuarioResponse> listar() {
+        return usuarioRepository.findAll().stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     @PutMapping("/{id}/rol")
@@ -47,7 +50,7 @@ public class UsuarioController {
         }
 
         usuario.setRol(rol);
-        return ResponseEntity.ok(usuarioRepository.save(usuario));
+        return ResponseEntity.ok(toResponse(usuarioRepository.save(usuario)));
     }
 
     @DeleteMapping("/{id}")
@@ -57,5 +60,14 @@ public class UsuarioController {
         }
         usuarioRepository.deleteById(id);
         return ResponseEntity.ok(Map.of("mensaje", "Usuario eliminado"));
+    }
+
+    private UsuarioResponse toResponse(Usuario usuario) {
+        return new UsuarioResponse(
+                usuario.getId(),
+                usuario.getNombre(),
+                usuario.getEmail(),
+                usuario.getRol().getNombre()
+        );
     }
 }

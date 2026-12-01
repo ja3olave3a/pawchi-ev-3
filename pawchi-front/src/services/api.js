@@ -1,6 +1,6 @@
 import { borrarSesion, guardarSesion, leerSesion } from './sesion';
 
-export const URL_API = import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1';
+export const URL_API = import.meta.env.VITE_API_URL || '/api/v1';
 
 export async function pedir(ruta, opciones = {}, reintento = true) {
   const sesion = leerSesion();
@@ -21,7 +21,7 @@ export async function pedir(ruta, opciones = {}, reintento = true) {
     throw new Error('No se pudo conectar con el servidor.');
   }
 
-  if (respuesta.status === 401 && sesion && reintento) {
+  if (respuesta.status === 401 && sesion && reintento && !ruta.startsWith('/auth/')) {
     const renovado = await renovarToken();
     if (renovado) return pedir(ruta, opciones, false);
 
@@ -36,7 +36,8 @@ export async function pedir(ruta, opciones = {}, reintento = true) {
 
   if (!respuesta.ok) {
     const error = await leerJson(respuesta);
-    throw new Error((error && error.mensaje) || 'Ocurrió un error (' + respuesta.status + ').');
+    const mensaje = error && (error.mensaje || error.detail || error.message);
+    throw new Error(mensaje || 'Ocurrió un error (' + respuesta.status + ').');
   }
 
   return leerJson(respuesta);
@@ -54,7 +55,11 @@ export async function renovarToken() {
     if (!respuesta.ok) return false;
 
     const datos = await respuesta.json();
-    guardarSesion({ ...sesion, token: datos.token });
+    guardarSesion({
+      ...sesion,
+      token: datos.token,
+      usuario: datos.usuario || sesion.usuario,
+    });
     return true;
   } catch {
     return false;

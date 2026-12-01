@@ -1,6 +1,6 @@
-function Button({ type = 'button', onClick, children }) {
+function Button({ type = 'button', onClick, children, disabled = false, className = 'btn' }) {
   return (
-    <button type={type} className="btn" onClick={onClick}>
+    <button type={type} className={className} onClick={onClick} disabled={disabled}>
       {children}
     </button>
   );

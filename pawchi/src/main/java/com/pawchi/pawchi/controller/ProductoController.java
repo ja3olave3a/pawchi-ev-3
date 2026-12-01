@@ -2,6 +2,8 @@ package com.pawchi.pawchi.controller;
 
 import com.pawchi.pawchi.model.Producto;
 import com.pawchi.pawchi.repository.ProductoRepository;
+import com.pawchi.pawchi.dto.ProductoResponse;
+import com.pawchi.pawchi.service.ProductoService;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -20,19 +22,21 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProductoController {
 
     private final ProductoRepository productoRepository;
+    private final ProductoService productoService;
 
-    public ProductoController(ProductoRepository productoRepository) {
+    public ProductoController(ProductoRepository productoRepository, ProductoService productoService) {
         this.productoRepository = productoRepository;
+        this.productoService = productoService;
     }
 
     @GetMapping
-    public List<Producto> listar() {
-        return productoRepository.findAll();
+    public List<ProductoResponse> listar() {
+        return productoService.listarProductos();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Producto> buscarPorId(@PathVariable Long id) {
-        return productoRepository.findById(id)
+    public ResponseEntity<ProductoResponse> buscarPorId(@PathVariable Long id) {
+        return productoService.buscarProductoPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }

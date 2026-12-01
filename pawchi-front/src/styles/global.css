@@ -105,10 +105,11 @@ a {
 .img-vacia {
   width: 100%;
   height: 160px;
+  background: #ebe6ff;
 }
 
 .img {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .img-vacia {
