@@ -1,9 +1,16 @@
 import Button from '../components/atoms/Button';
+import Link from '../components/atoms/Link';
 import Text from '../components/atoms/Text';
 import EstadoCarga from '../components/molecules/EstadoCarga';
 import Hero from '../components/organisms/Hero';
 import ProductGrid from '../components/organisms/ProductGrid';
 import useProductos from '../hooks/useProductos';
+
+const beneficios = [
+  { titulo: 'Sorpresa en cada caja', texto: 'Nunca sabes qué perrito te va a tocar hasta abrirla.' },
+  { titulo: 'Series para coleccionar', texto: 'Cada colección tiene figuras distintas y algunas son raras.' },
+  { titulo: 'Compra simple', texto: 'Elige tu caja, agrégala al carrito y finaliza en pocos pasos.' },
+];
 
 function Home() {
   const { productos, cargando, error, reintentar } = useProductos();
@@ -31,6 +38,24 @@ function Home() {
         {!cargando && !error && productos.length > 0 && (
           <ProductGrid productos={productos.slice(0, 3)} />
         )}
+      </section>
+
+      <section className="page">
+        <Text tipo="h2">¿Por qué Pawchi?</Text>
+        <div className="beneficios">
+          {beneficios.map((beneficio) => (
+            <div key={beneficio.titulo} className="beneficio">
+              <Text tipo="h3">{beneficio.titulo}</Text>
+              <Text>{beneficio.texto}</Text>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="banner">
+        <Text tipo="h2">¿Listo para abrir tu primera caja?</Text>
+        <Text>Descubre las series disponibles y arma tu colección.</Text>
+        <Link to="/catalogo" className="btn">Ir al catálogo</Link>
       </section>
     </>
   );

@@ -343,3 +343,39 @@ a {
 .page h2 {
   text-align: center;
 }
+
+.beneficios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.beneficio {
+  background: white;
+  border: 2px solid #ddd6f5;
+  border-top: 5px solid #5b3fd9;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+}
+
+.banner {
+  margin: 30px auto 0;
+  max-width: 1000px;
+  padding: 35px 20px;
+  background: linear-gradient(135deg, #5b3fd9, #8f5bf0);
+  border-radius: 20px;
+  color: white;
+  text-align: center;
+}
+
+.banner .btn {
+  background: white;
+  color: #5b3fd9;
+}
+
+@media (max-width: 1040px) {
+  .banner {
+    margin: 30px 15px 0;
+  }
+}
