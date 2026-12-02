@@ -7,9 +7,11 @@ function Image({ src, alt }) {
     return <div className="img-vacia">Sin imagen</div>;
   }
 
+  const ruta = src.startsWith('/') ? import.meta.env.BASE_URL + src.slice(1) : src;
+
   return (
     <img
-      src={src}
+      src={ruta}
       alt={alt}
       className="img"
       onError={() => setUrlFallida(src)}
