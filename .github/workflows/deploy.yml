@@ -32,7 +32,7 @@ jobs:
           VITE_API_URL: https://specs-hist-katie-kidney.trycloudflare.com/api/v1
      
       - run: cp dist/index.html dist/404.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: pawchi-front/dist
       - id: deployment
