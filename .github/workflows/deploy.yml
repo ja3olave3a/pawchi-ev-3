@@ -26,8 +26,9 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: pawchi-front/package-lock.json
-      - run: npm ci
       - run: npm run build
+        env:
+          VITE_API_URL: http://localhost:8080/api/v1
      
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
