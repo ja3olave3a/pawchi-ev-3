@@ -1,15 +1,17 @@
 function Tabla({ titulos, children }) {
   return (
-    <table className="tabla">
-      <thead>
-        <tr>
-          {titulos.map((titulo) => (
-            <th key={titulo}>{titulo}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>{children}</tbody>
-    </table>
+    <div className="table-responsive">
+      <table className="table table-striped table-hover align-middle bg-white">
+        <thead className="table-light">
+          <tr>
+            {titulos.map((titulo) => (
+              <th key={titulo}>{titulo}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>{children}</tbody>
+      </table>
+    </div>
   );
 }
 

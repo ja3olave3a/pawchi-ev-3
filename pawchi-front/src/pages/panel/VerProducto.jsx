@@ -22,14 +22,14 @@ function VerProducto() {
   }, [id]);
 
   return (
-    <section className="page">
+    <section>
       <EstadoCarga cargando={cargando} error={error} />
 
       {producto && (
         <div className="detalle">
           <Image src={producto.imagen} alt={producto.nombre} />
           <div>
-            <Text tipo="h1">{producto.nombre}</Text>
+            <Text tipo="h1" className="h2">{producto.nombre}</Text>
             <Text>ID: {producto.id}</Text>
             <Text>{producto.descripcion}</Text>
             <Text>Colección: {producto.coleccion ? producto.coleccion.nombre : 'Sin colección'}</Text>

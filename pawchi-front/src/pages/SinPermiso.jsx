@@ -7,10 +7,10 @@ function SinPermiso() {
   const { rol } = useSesion();
 
   return (
-    <section className="page">
+    <section className="page text-center">
       <Text tipo="h1">Sin permiso</Text>
       <Text>Tu usuario no tiene acceso a esta página.</Text>
-      <Link to={paginaInicio(rol)} className="btn">Volver</Link>
+      <Link to={paginaInicio(rol)} className="btn btn-primary">Volver</Link>
     </section>
   );
 }

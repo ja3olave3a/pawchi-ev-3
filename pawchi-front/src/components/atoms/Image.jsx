@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-function Image({ src, alt }) {
+function Image({ src, alt, className = 'img' }) {
   const [urlFallida, setUrlFallida] = useState('');
 
   if (!src || urlFallida === src) {
@@ -13,7 +13,7 @@ function Image({ src, alt }) {
     <img
       src={ruta}
       alt={alt}
-      className="img"
+      className={className}
       onError={() => setUrlFallida(src)}
     />
   );

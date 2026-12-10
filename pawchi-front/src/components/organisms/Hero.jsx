@@ -3,10 +3,10 @@ import Text from '../atoms/Text';
 
 function Hero({ titulo, texto, textoBoton, to }) {
   return (
-    <section className="hero">
-      <Text tipo="h1">{titulo}</Text>
-      <Text>{texto}</Text>
-      <Link to={to} className="btn">{textoBoton}</Link>
+    <section className="hero text-center">
+      <Text tipo="h1" className="display-5 fw-bold">{titulo}</Text>
+      <Text className="lead">{texto}</Text>
+      <Link to={to} className="btn btn-primary btn-lg">{textoBoton}</Link>
     </section>
   );
 }

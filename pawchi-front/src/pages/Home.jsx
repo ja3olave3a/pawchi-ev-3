@@ -42,11 +42,13 @@ function Home() {
 
       <section className="page">
         <Text tipo="h2">¿Por qué Pawchi?</Text>
-        <div className="beneficios">
+        <div className="row g-3">
           {beneficios.map((beneficio) => (
-            <div key={beneficio.titulo} className="beneficio">
-              <Text tipo="h3">{beneficio.titulo}</Text>
-              <Text>{beneficio.texto}</Text>
+            <div key={beneficio.titulo} className="col-12 col-md-4">
+              <div className="beneficio h-100">
+                <Text tipo="h3" className="h5">{beneficio.titulo}</Text>
+                <Text>{beneficio.texto}</Text>
+              </div>
             </div>
           ))}
         </div>
@@ -55,7 +57,7 @@ function Home() {
       <section className="banner">
         <Text tipo="h2">¿Listo para abrir tu primera caja?</Text>
         <Text>Descubre las series disponibles y arma tu colección.</Text>
-        <Link to="/catalogo" className="btn">Ir al catálogo</Link>
+        <Link to="/catalogo" className="btn btn-light btn-lg">Ir al catálogo</Link>
       </section>
     </>
   );

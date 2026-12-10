@@ -1,16 +1,12 @@
-import Text from '../atoms/Text';
+import Footer from '../organisms/Footer';
 import Navbar from '../organisms/Navbar';
 
 function MainLayout({ children }) {
   return (
-    <div>
+    <div className="d-flex flex-column min-vh-100">
       <Navbar />
-
-      <main className="main">{children}</main>
-
-      <footer className="footer">
-        <Text>Pawchi Blind Boxes 2026</Text>
-      </footer>
+      <main className="flex-grow-1">{children}</main>
+      <Footer />
     </div>
   );
 }
