@@ -1,128 +1,124 @@
-body {
-  margin: 0;
-  font-family: 'Poppins', Arial, sans-serif;
-  background: #f4f1ff;
-  color: #222;
+/* Estilos propios de Pawchi. Bootstrap pone la base (grilla, formularios, tablas)
+   y aquí se cambian los colores y detalles de la marca. */
+
+:root {
+  --morado: #5b3fd9;
+  --morado-claro: #8f5bf0;
+  --lila: #ebe6ff;
+  --borde: #ddd6f5;
+  --bs-primary: #5b3fd9;
+  --bs-primary-rgb: 91, 63, 217;
+  --bs-link-color: #5b3fd9;
+  --bs-link-color-rgb: 91, 63, 217;
+  --bs-link-hover-color: #43299f;
+  --bs-body-font-family: 'Poppins', Arial, sans-serif;
+  --bs-body-bg: #f4f1ff;
 }
 
-a {
-  color: #5b3fd9;
+/* Botones con el morado de la marca */
+.btn-primary {
+  --bs-btn-bg: var(--morado);
+  --bs-btn-border-color: var(--morado);
+  --bs-btn-hover-bg: #4a30c0;
+  --bs-btn-hover-border-color: #4a30c0;
+  --bs-btn-active-bg: #43299f;
+  --bs-btn-disabled-bg: var(--morado);
+  --bs-btn-disabled-border-color: var(--morado);
+  border-radius: 20px;
 }
 
-/* Navbar */
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 30px;
-  background: linear-gradient(90deg, #5b3fd9, #8f5bf0);
+.btn-outline-primary {
+  --bs-btn-color: var(--morado);
+  --bs-btn-border-color: var(--morado);
+  --bs-btn-hover-bg: var(--morado);
+  --bs-btn-hover-border-color: var(--morado);
+  --bs-btn-active-bg: var(--morado);
+  border-radius: 20px;
+}
+
+.btn-success,
+.btn-light,
+.btn-warning,
+.btn-outline-light,
+.btn-outline-secondary,
+.btn-danger {
+  border-radius: 20px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--morado-claro);
+  box-shadow: 0 0 0 0.2rem rgba(91, 63, 217, 0.2);
+}
+
+.list-group-item.active {
+  background-color: var(--morado);
+  border-color: var(--morado);
+}
+
+/* Barra de navegación con degradado */
+.barra {
+  background: linear-gradient(90deg, var(--morado), var(--morado-claro));
   box-shadow: 0 2px 8px rgba(91, 63, 217, 0.3);
 }
 
-.marca {
-  font-size: 26px;
-  font-weight: bold;
-  text-decoration: none;
+/* Contenedor de cada página */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.page h1,
+.page > h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Portada */
+.hero {
+  padding: 50px 20px;
+  background: linear-gradient(135deg, var(--lila), #f9f6ff);
+  border-radius: 0 0 30px 30px;
+}
+
+.banner {
+  max-width: 1100px;
+  margin: 30px auto 0;
+  padding: 35px 20px;
+  background: linear-gradient(135deg, var(--morado), var(--morado-claro));
+  border-radius: 20px;
   color: white;
-}
-
-.menu a {
-  margin-left: 20px;
-  text-decoration: none;
-  color: white;
-}
-
-.menu a:hover {
-  text-decoration: underline;
-}
-
-.menu .btn {
-  background: white;
-  color: #5b3fd9;
-}
-
-/* Contenido */
-.main {
-  min-height: 70vh;
-}
-
-.page h1 {
   text-align: center;
 }
 
-.page {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-.hero {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 50px 20px;
-}
-
-/* Botones y formularios */
-.btn {
-  display: inline-block;
-  padding: 10px 20px;
-  background: #5b3fd9;
-  color: white;
-  border: none;
-  border-radius: 20px;
-  font-size: 16px;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.campo {
-  margin-bottom: 15px;
-}
-
-.campo label {
-  display: block;
-  margin-bottom: 5px;
-}
-
-.input {
-  width: 100%;
-  max-width: 350px;
-  padding: 8px;
-  border: 2px solid #ddd6f5;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-.mensaje {
-  margin-top: 15px;
-  font-weight: bold;
-}
-
-/* Productos */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 260px));
-  justify-content: center;
-  gap: 20px;
-}
-
-.card {
-  transition: transform 0.2s, box-shadow 0.2s;
+.beneficio {
   background: white;
-  border: 2px solid #ddd6f5;
+  border: 2px solid var(--borde);
+  border-top: 5px solid var(--morado);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+}
+
+/* Tarjetas de productos y blog */
+.tarjeta {
+  border: 2px solid var(--borde);
   border-radius: 12px;
   overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.card-cuerpo {
-  padding: 15px;
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(91, 63, 217, 0.2);
 }
 
 .img,
 .img-vacia {
   width: 100%;
-  height: 160px;
-  background: #ebe6ff;
+  height: 180px;
+  background: var(--lila);
 }
 
 .img {
@@ -133,54 +129,25 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ebe6ff;
   color: #666;
+}
+
+.img-blog {
+  height: 320px;
+  border-radius: 12px;
 }
 
 .precio {
   font-weight: bold;
-  color: #5b3fd9;
+  color: var(--morado);
 }
 
-.footer {
-  padding: 20px;
-  text-align: center;
-  border-top: 2px solid #ddd6f5;
+.categoria-titulo {
+  border-left: 6px solid var(--morado);
+  padding-left: 12px;
 }
 
-/* Sesión y menú */
-.usuario {
-  margin-left: 20px;
-  color: #e8e0ff;
-}
-
-.menu .btn-chico {
-  margin-left: 10px;
-}
-
-.btn-chico {
-  padding: 4px 10px;
-  font-size: 14px;
-}
-
-.btn-peligro {
-  background: #d93f5b;
-}
-
-.btn:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.card-cuerpo .btn {
-  margin-top: 10px;
-}
-
-.error {
-  color: #d93f5b;
-}
-
-/* Detalle de producto */
+/* Detalle de producto: 2 columnas en escritorio, 1 en celular */
 .detalle {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -190,106 +157,27 @@ a {
 
 .detalle .img,
 .detalle .img-vacia {
-  height: 300px;
+  height: 320px;
   border-radius: 12px;
 }
 
-/* Tablas del panel y carrito */
-.tabla {
-  width: 100%;
-  margin: 20px 0;
-  border-collapse: collapse;
+/* Cajas blancas para formularios y resúmenes */
+.caja-form {
   background: white;
+  border: 2px solid var(--borde);
+  border-radius: 16px;
+  padding: 24px;
 }
 
-.tabla th,
-.tabla td {
-  padding: 10px;
-  border-bottom: 2px solid #ddd6f5;
-  text-align: left;
+.caja-chica {
+  max-width: 420px;
+  margin: 0 auto;
 }
 
-.tabla .input {
-  max-width: 160px;
-}
-
-@media (max-width: 700px) {
-  .navbar {
-    flex-direction: column;
-    gap: 10px;
-    padding: 12px 15px;
-  }
-
-  .menu {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 15px;
-  }
-
-  .menu a,
-  .usuario,
-  .menu .btn-chico {
-    margin-left: 0;
-  }
-
-  .hero {
-    padding: 30px 15px;
-  }
-
-  .hero h1 {
-    font-size: 26px;
-  }
-
-  .page {
-    padding: 15px;
-  }
-
-  .grid {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 12px;
-  }
-
-  .card-cuerpo {
-    padding: 10px;
-  }
-
-  .input {
-    max-width: 100%;
-  }
-
-  .detalle {
-    grid-template-columns: 1fr;
-  }
-
-  .tabla {
-    display: block;
-    overflow-x: auto;
-  }
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(91, 63, 217, 0.2);
-}
-
-.hero {
-  background: linear-gradient(135deg, #ebe6ff, #f9f6ff);
-  border-radius: 0 0 30px 30px;
-  text-align: center;
-}
-
-/* Página Nosotros */
-.pasos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
+/* Nosotros */
 .paso {
   background: white;
-  border: 2px solid #ddd6f5;
+  border: 2px solid var(--borde);
   border-radius: 12px;
   padding: 15px;
 }
@@ -301,81 +189,52 @@ a {
   line-height: 32px;
   text-align: center;
   border-radius: 50%;
-  background: #5b3fd9;
+  background: var(--morado);
   color: white;
   font-weight: bold;
 }
 
-.pregunta {
-  background: white;
-  border: 2px solid #ddd6f5;
-  border-radius: 12px;
-  margin-bottom: 10px;
+/* Footer */
+.pie {
+  background: #2b1d6b;
+  color: #e8e0ff;
 }
 
-.pregunta-boton {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  padding: 12px 15px;
-  background: none;
-  border: none;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: left;
-}
-
-.pregunta-respuesta {
-  margin: 0;
-  padding: 0 15px 12px;
-}
-
-.hero {
-  text-align: center;
-}
-
-.grid {
-  justify-content: center;
-}
-
-.page h1,
-.page h2 {
-  text-align: center;
-}
-
-.beneficios {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-}
-
-.beneficio {
-  background: white;
-  border: 2px solid #ddd6f5;
-  border-top: 5px solid #5b3fd9;
-  border-radius: 12px;
-  padding: 15px;
-  text-align: center;
-}
-
-.banner {
-  margin: 30px auto 0;
-  max-width: 1000px;
-  padding: 35px 20px;
-  background: linear-gradient(135deg, #5b3fd9, #8f5bf0);
-  border-radius: 20px;
+.pie a {
   color: white;
-  text-align: center;
+  text-decoration: none;
 }
 
-.banner .btn {
-  background: white;
-  color: #5b3fd9;
+.pie a:hover {
+  text-decoration: underline;
 }
 
-@media (max-width: 1040px) {
+.pie address {
+  font-style: normal;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 30px 15px;
+  }
+
+  .detalle {
+    grid-template-columns: 1fr;
+  }
+
+  .caja-form {
+    padding: 16px;
+  }
+
   .banner {
     margin: 30px 15px 0;
   }
+}
+
+.barra .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.barra .nav-link:hover {
+  color: white;
 }

@@ -42,8 +42,8 @@ function FormularioProducto() {
   }
 
   return (
-    <section className="page">
-      <Text tipo="h1">{id ? 'Editar producto' : 'Nuevo producto'}</Text>
+    <section>
+      <Text tipo="h1" className="h2">{id ? 'Editar producto' : 'Nuevo producto'}</Text>
       <EstadoCarga cargando={cargando} error={error} />
 
       {!cargando && producto && (

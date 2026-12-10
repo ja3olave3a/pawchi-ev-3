@@ -36,9 +36,9 @@ function Productos() {
   }
 
   return (
-    <section className="page">
-      <Text tipo="h1">Productos</Text>
-      {esAdmin && <Link to="/panel/productos/nuevo" className="btn">Nuevo producto</Link>}
+    <section>
+      <Text tipo="h1" className="h2">Productos</Text>
+      {esAdmin && <Link to="/panel/productos/nuevo" className="btn btn-primary mb-3">Nuevo producto</Link>}
       <EstadoCarga cargando={cargando} error={error} />
 
       <Tabla titulos={['ID', 'Nombre', 'Precio', 'Stock', 'Acciones']}>
@@ -49,15 +49,15 @@ function Productos() {
             <td><Precio valor={producto.precio} /></td>
             <td>{producto.stock}</td>
             <td>
-              <Link to={'/panel/productos/' + producto.id}>Ver</Link>
-              {esAdmin && (
-                <>
-                  {' | '}
-                  <Link to={'/panel/productos/' + producto.id + '/editar'}>Editar</Link>
-                  {' | '}
-                  <Button className="btn btn-chico btn-peligro" onClick={() => eliminar(producto)}>Eliminar</Button>
-                </>
-              )}
+              <div className="d-flex flex-wrap gap-1">
+                <Link to={'/panel/productos/' + producto.id} className="btn btn-outline-primary btn-sm">Ver</Link>
+                {esAdmin && (
+                  <>
+                    <Link to={'/panel/productos/' + producto.id + '/editar'} className="btn btn-outline-secondary btn-sm">Editar</Link>
+                    <Button className="btn btn-danger btn-sm" onClick={() => eliminar(producto)}>Eliminar</Button>
+                  </>
+                )}
+              </div>
             </td>
           </tr>
         ))}

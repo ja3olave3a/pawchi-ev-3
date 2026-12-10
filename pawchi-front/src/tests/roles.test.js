@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import MenuPanel from '../components/organisms/MenuPanel';
 import Navbar from '../components/organisms/Navbar';
 import { CarritoProvider } from '../context/CarritoContext';
 import { SesionProvider } from '../context/SesionContext';
@@ -23,6 +24,16 @@ function mostrarMenu() {
   );
 }
 
+function mostrarMenuPanel() {
+  render(
+    <MemoryRouter>
+      <SesionProvider>
+        <MenuPanel />
+      </SesionProvider>
+    </MemoryRouter>
+  );
+}
+
 function abrirRuta(ruta, roles) {
   render(
     <MemoryRouter initialEntries={[ruta]}>
@@ -40,22 +51,19 @@ function abrirRuta(ruta, roles) {
 describe('Menú por rol (Navbar)', () => {
   afterEach(() => localStorage.clear());
 
-  it('ADMIN ve tienda, productos, órdenes y usuarios', () => {
+  it('ADMIN ve la tienda y el enlace al panel', () => {
     entrarComo('ADMIN');
     mostrarMenu();
     expect(screen.queryByText('Catálogo')).not.toBeNull();
-    expect(screen.queryByText('Productos')).not.toBeNull();
-    expect(screen.queryByText('Órdenes')).not.toBeNull();
-    expect(screen.queryByText('Usuarios')).not.toBeNull();
+    expect(screen.queryByText('Panel')).not.toBeNull();
   });
 
-  it('VENDEDOR solo ve productos y órdenes', () => {
+  it('VENDEDOR solo ve el panel (sin tienda ni carrito)', () => {
     entrarComo('VENDEDOR');
     mostrarMenu();
-    expect(screen.queryByText('Productos')).not.toBeNull();
-    expect(screen.queryByText('Órdenes')).not.toBeNull();
+    expect(screen.queryByText('Panel')).not.toBeNull();
     expect(screen.queryByText('Catálogo')).toBeNull();
-    expect(screen.queryByText('Usuarios')).toBeNull();
+    expect(screen.queryByText('Blog')).toBeNull();
     expect(screen.queryByText(/Carrito/)).toBeNull();
   });
 
@@ -64,14 +72,34 @@ describe('Menú por rol (Navbar)', () => {
     mostrarMenu();
     expect(screen.queryByText('Catálogo')).not.toBeNull();
     expect(screen.queryByText(/Carrito/)).not.toBeNull();
-    expect(screen.queryByText('Productos')).toBeNull();
-    expect(screen.queryByText('Usuarios')).toBeNull();
+    expect(screen.queryByText('Panel')).toBeNull();
   });
 
   it('sin sesión muestra el enlace para ingresar', () => {
     mostrarMenu();
     expect(screen.queryByText('Ingresar')).not.toBeNull();
     expect(screen.queryByText('Salir')).toBeNull();
+  });
+});
+
+describe('Menú vertical del panel (MenuPanel)', () => {
+  afterEach(() => localStorage.clear());
+
+  it('ADMIN ve productos, órdenes y usuarios', () => {
+    entrarComo('ADMIN');
+    mostrarMenuPanel();
+    expect(screen.queryByText('Productos')).not.toBeNull();
+    expect(screen.queryByText('Órdenes')).not.toBeNull();
+    expect(screen.queryByText('Usuarios')).not.toBeNull();
+  });
+
+  it('VENDEDOR solo ve productos y órdenes', () => {
+    entrarComo('VENDEDOR');
+    mostrarMenuPanel();
+    expect(screen.queryByText('Productos')).not.toBeNull();
+    expect(screen.queryByText('Órdenes')).not.toBeNull();
+    expect(screen.queryByText('Usuarios')).toBeNull();
+    expect(screen.queryByText('Ver tienda')).toBeNull();
   });
 });
 

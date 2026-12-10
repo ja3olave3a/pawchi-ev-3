@@ -101,6 +101,7 @@ function CarritoPorUsuario({ children, storageKey }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useCarrito() {
   return useContext(CarritoContext);
 }

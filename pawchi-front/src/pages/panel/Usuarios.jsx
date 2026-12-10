@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Button from '../../components/atoms/Button';
+import Link from '../../components/atoms/Link';
 import Select from '../../components/atoms/Select';
 import Text from '../../components/atoms/Text';
 import EstadoCarga from '../../components/molecules/EstadoCarga';
@@ -57,8 +58,9 @@ function Usuarios() {
   const opcionesRol = roles.map((rol) => ({ valor: rol.id, texto: rol.nombre }));
 
   return (
-    <section className="page">
-      <Text tipo="h1">Usuarios</Text>
+    <section>
+      <Text tipo="h1" className="h2">Usuarios</Text>
+      <Link to="/panel/usuarios/nuevo" className="btn btn-primary mb-3">Nuevo usuario</Link>
       <EstadoCarga cargando={cargando} error={error} />
 
       <Tabla titulos={['ID', 'Nombre', 'Email', 'Rol', '']}>
@@ -75,7 +77,7 @@ function Usuarios() {
                 opciones={opcionesRol}
               />
             </td>
-            <td><Button className="btn btn-chico btn-peligro" onClick={() => eliminar(usuario)}>Eliminar</Button></td>
+            <td><Button className="btn btn-danger btn-sm" onClick={() => eliminar(usuario)}>Eliminar</Button></td>
           </tr>
         ))}
       </Tabla>

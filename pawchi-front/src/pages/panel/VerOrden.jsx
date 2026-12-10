@@ -29,12 +29,12 @@ function VerOrden() {
   }, [id]);
 
   return (
-    <section className="page">
+    <section>
       <EstadoCarga cargando={cargando} error={error} />
 
       {venta && (
         <>
-          <Text tipo="h1">Orden N° {venta.id}</Text>
+          <Text tipo="h1" className="h2">Orden N° {venta.id}</Text>
           <Text>Fecha: {venta.fecha ? venta.fecha.slice(0, 10) : '-'}</Text>
           <Text>Cliente: {venta.usuario ? venta.usuario.nombre + ' (' + venta.usuario.email + ')' : '-'}</Text>
           <Text>Estado: {venta.estado ? venta.estado.nombre : '-'}</Text>

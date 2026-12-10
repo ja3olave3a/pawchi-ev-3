@@ -45,10 +45,10 @@ function DetalleProducto() {
             {producto.stock > 0 ? (
               <Button onClick={agregarAlCarrito}>Agregar al carrito</Button>
             ) : (
-              <Text className="mensaje error">Sin stock</Text>
+              <div className="alert alert-warning">Sin stock</div>
             )}
-            <Text className="mensaje">{mensaje}</Text>
-            <Link to="/catalogo">Volver al catálogo</Link>
+            {mensaje && <div className="alert alert-success mt-3">{mensaje}</div>}
+            <Link to="/catalogo" className="btn btn-outline-primary mt-2">Volver al catálogo</Link>
           </div>
         </div>
       )}

@@ -20,8 +20,8 @@ function Ordenes() {
   }, []);
 
   return (
-    <section className="page">
-      <Text tipo="h1">Órdenes</Text>
+    <section>
+      <Text tipo="h1" className="h2">Órdenes</Text>
       <EstadoCarga cargando={cargando} error={error} />
 
       <Tabla titulos={['N°', 'Fecha', 'Cliente', 'Estado', 'Total', '']}>
@@ -32,7 +32,7 @@ function Ordenes() {
             <td>{venta.usuario ? venta.usuario.nombre : '-'}</td>
             <td>{venta.estado ? venta.estado.nombre : '-'}</td>
             <td><Precio valor={venta.total} /></td>
-            <td><Link to={'/panel/ordenes/' + venta.id}>Ver detalle</Link></td>
+            <td><Link to={'/panel/ordenes/' + venta.id} className="btn btn-outline-primary btn-sm">Ver detalle</Link></td>
           </tr>
         ))}
       </Tabla>
