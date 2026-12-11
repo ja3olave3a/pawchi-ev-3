@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/pawchi-ev-3/',
+  base: '/',
   plugins: [react()],
   server: {
     proxy: {
