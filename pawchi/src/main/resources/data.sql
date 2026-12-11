@@ -151,3 +151,13 @@ WHERE producto.nombre = 'Foodies'
 INSERT INTO catalogo_demo_seed (id)
 SELECT 1
 WHERE NOT EXISTS (SELECT 1 FROM catalogo_demo_seed WHERE id = 1);
+
+INSERT INTO imagen (url, producto_id)
+SELECT '/images/blindbox-everyday-chaos.png', producto.id
+FROM producto
+WHERE producto.nombre = 'Lineup Everyday Chaos'
+  AND producto.id = (SELECT MIN(id) FROM producto WHERE nombre = 'Lineup Everyday Chaos')
+  AND NOT EXISTS (
+      SELECT 1 FROM imagen
+      WHERE imagen.producto_id = producto.id
+  );
