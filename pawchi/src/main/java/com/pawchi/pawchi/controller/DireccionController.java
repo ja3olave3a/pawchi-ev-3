@@ -1,4 +1,4 @@
-﻿package com.pawchi.pawchi.controller;
+package com.pawchi.pawchi.controller;
 
 import com.pawchi.pawchi.model.Direccion;
 import com.pawchi.pawchi.repository.DireccionRepository;
@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/direcciones")
+@RequestMapping("/api/v1/direcciones")
 @CrossOrigin(origins = "*")
 public class DireccionController {
 

@@ -1,16 +1,35 @@
 package com.pawchi.pawchi.controller;
 
-import com.pawchi.pawchi.model.*;
-import com.pawchi.pawchi.repository.*;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.*;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.pawchi.pawchi.model.Detalle;
+import com.pawchi.pawchi.model.Estado;
+import com.pawchi.pawchi.model.MetodoEnvio;
+import com.pawchi.pawchi.model.MetodoPago;
+import com.pawchi.pawchi.model.Producto;
+import com.pawchi.pawchi.model.Usuario;
+import com.pawchi.pawchi.model.Venta;
+import com.pawchi.pawchi.repository.DetalleRepository;
+import com.pawchi.pawchi.repository.EstadoRepository;
+import com.pawchi.pawchi.repository.MetodoEnvioRepository;
+import com.pawchi.pawchi.repository.MetodoPagoRepository;
+import com.pawchi.pawchi.repository.ProductoRepository;
+import com.pawchi.pawchi.repository.UsuarioRepository;
+import com.pawchi.pawchi.repository.VentaRepository;
 
 @RestController
 @RequestMapping("/api/v1/ventas")
@@ -76,6 +95,24 @@ public class VentaController {
             return ResponseEntity.badRequest()
                     .body(Map.of("mensaje", "Faltan metodoPagoId o metodoEnvioId"));
         }
+
+        String direccion = null;
+        Object direccionBody = body.get("direccion");
+        if (direccionBody != null && !direccionBody.toString().isBlank()) {
+            direccion = direccionBody.toString().trim();
+            if (direccion.length() > 300) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("mensaje", "La dirección puede tener máximo 300 caracteres"));
+            }
+        }
+
+        Object comunaBody = body.get("comunaId");
+        Long comunaId = extraerLong(comunaBody);
+        if (comunaBody != null && !comunaBody.toString().isBlank() && comunaId == null) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("mensaje", "comunaId debe ser un número"));
+        }
+        
 
         Usuario usuario = usuarioRepository.findById(usuarioId).orElse(null);
         if (usuario == null) {
@@ -157,6 +194,8 @@ public class VentaController {
         venta.setMetodoPago(metodoPago);
         venta.setMetodoEnvio(metodoEnvio);
         venta.setTotal(totalCalculado);
+        venta.setDireccion(direccion);     
+        venta.setComunaId(comunaId);
 
         Venta ventaGuardada = ventaRepository.save(venta);
 

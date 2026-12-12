@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-PawchiApplication<pawchi>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.pawchi.pawchi.PawchiApplication",
+            "projectName": "pawchi",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

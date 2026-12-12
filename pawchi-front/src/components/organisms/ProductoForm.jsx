@@ -55,10 +55,13 @@ function ProductoForm({ producto, colecciones, alGuardar }) {
 
     setMensaje('');
     alGuardar({
+      codigo: datos.codigo.trim(),
       nombre: datos.nombre.trim(),
       descripcion: datos.descripcion.trim(),
       precio: Number(datos.precio),
       stock: Number(datos.stock),
+      stockCritico: datos.stockCritico === '' ? null : Number(datos.stockCritico),
+      imagen: datos.imagen.trim(),
       coleccion: { id: Number(datos.coleccion) },
     });
   }

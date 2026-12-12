@@ -1,7 +1,8 @@
-﻿package com.pawchi.pawchi.repository;
+package com.pawchi.pawchi.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.pawchi.pawchi.model.Direccion;
-import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface DireccionRepository extends JpaRepository<Direccion, Long> {
 }

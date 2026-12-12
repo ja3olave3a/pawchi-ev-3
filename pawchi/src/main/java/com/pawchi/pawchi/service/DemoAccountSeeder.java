@@ -1,14 +1,15 @@
 package com.pawchi.pawchi.service;
 
-import com.pawchi.pawchi.model.Rol;
-import com.pawchi.pawchi.model.Usuario;
-import com.pawchi.pawchi.repository.RolRepository;
-import com.pawchi.pawchi.repository.UsuarioRepository;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+
+import com.pawchi.pawchi.model.Rol;
+import com.pawchi.pawchi.model.Usuario;
+import com.pawchi.pawchi.repository.RolRepository;
+import com.pawchi.pawchi.repository.UsuarioRepository;
 
 @Component
 @ConditionalOnProperty(prefix = "pawchi.demo-accounts", name = "enabled", havingValue = "true", matchIfMissing = true)
@@ -30,7 +31,7 @@ public class DemoAccountSeeder implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         crearCuentaSiNoExiste("Administración demo", "admin@pawchi.cl", "Admin123!", "ADMIN");
-        crearCuentaSiNoExiste("Vendedor demo", "vendedor@pawchi.cl", "Vendedor123!", "VENDEDOR");
+        crearCuentaSiNoExiste("Vendedor demo", "vendedor@pawchi.cl", "Vende123!", "VENDEDOR");
     }
 
     private void crearCuentaSiNoExiste(String nombre, String email, String password, String nombreRol) {
